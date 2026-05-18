@@ -84,7 +84,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:site_name", content: "$UMAD — UMA Market Abuse Division" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@UMAD" },
+      { name: "twitter:site", content: "@TNextGem" },
       { property: "og:title", content: "$UMAD — UMA Market Abuse Division" },
       { name: "twitter:title", content: "$UMAD — UMA Market Abuse Division" },
       { name: "description", content: "UMA Market Defenders ($UMAD) is a memecoin website exposing alleged market manipulation on prediction platforms." },
