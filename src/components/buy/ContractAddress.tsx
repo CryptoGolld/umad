@@ -1,14 +1,19 @@
 import { useState } from "react";
 import { Copy, Check } from "lucide-react";
 
-const ADDRESS = "[Insert $UMAD Contract Address Here]";
+import { NeonButton } from "@/components/shared/NeonButton";
+import { PUMP_FUN_URL, UMAD_CONTRACT_ADDRESS } from "@/lib/launch";
 
-export function ContractAddress() {
+type ContractAddressProps = {
+  showPumpLink?: boolean;
+};
+
+export function ContractAddress({ showPumpLink = false }: ContractAddressProps) {
   const [copied, setCopied] = useState(false);
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(ADDRESS);
+      await navigator.clipboard.writeText(UMAD_CONTRACT_ADDRESS);
       setCopied(true);
       setTimeout(() => setCopied(false), 1600);
     } catch {
@@ -18,12 +23,19 @@ export function ContractAddress() {
 
   return (
     <div className="border border-primary/60 bg-card/60 p-5 shadow-glow-primary">
+      {showPumpLink && (
+        <div className="mb-5 border-b border-border pb-5">
+          <NeonButton href={PUMP_FUN_URL} variant="primary" size="lg">
+            GO TO PUMP.FUN
+          </NeonButton>
+        </div>
+      )}
       <div className="font-meme text-sm tracking-widest text-muted-foreground">
         // OFFICIAL $UMAD CONTRACT
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <code className="block flex-1 overflow-x-auto break-all font-meme text-base text-primary sm:text-lg">
-          {ADDRESS}
+          {UMAD_CONTRACT_ADDRESS}
         </code>
         <button
           type="button"
@@ -34,9 +46,6 @@ export function ContractAddress() {
           {copied ? "COPIED" : "COPY"}
         </button>
       </div>
-      <p className="mt-2 font-meme text-sm text-warning">
-        Placeholder — replace with the real address at launch.
-      </p>
     </div>
   );
 }

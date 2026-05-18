@@ -3,6 +3,7 @@ import { SectionHeading } from "@/components/shared/SectionHeading";
 import { StepCard } from "@/components/buy/StepCard";
 import { ContractAddress } from "@/components/buy/ContractAddress";
 import { NeonButton } from "@/components/shared/NeonButton";
+import { PUMP_FUN_URL } from "@/lib/launch";
 import flushImg from "@/assets/umad-flush.png";
 
 export const Route = createFileRoute("/how-to-buy")({
@@ -44,7 +45,7 @@ function HowToBuyPage() {
               is how to get your hands on some $UMAD and join the fight.
             </p>
             <div className="mt-8">
-              <ContractAddress />
+              <ContractAddress showPumpLink />
             </div>
           </div>
           <div className="relative">
@@ -79,10 +80,17 @@ function HowToBuyPage() {
           </StepCard>
           <StepCard step={3} title="Head to the Trenches (pump.fun)">
             We are live on{" "}
-            <span className="text-foreground">pump.fun</span>. Click below to
-            go directly to our launch page. Connect your wallet.
+            <a
+              href={PUMP_FUN_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="text-foreground underline decoration-primary/60 underline-offset-2 hover:text-primary"
+            >
+              pump.fun
+            </a>
+            . Click below to go directly to our launch page. Connect your wallet.
             <div className="mt-4">
-              <NeonButton href="#" variant="primary">
+              <NeonButton href={PUMP_FUN_URL} variant="primary">
                 GO TO PUMP.FUN
               </NeonButton>
             </div>
@@ -97,7 +105,7 @@ function HowToBuyPage() {
         </div>
 
         <div className="mt-12 flex flex-wrap gap-3">
-          <NeonButton href="#" variant="primary" size="lg">
+          <NeonButton href={PUMP_FUN_URL} variant="primary" size="lg">
             GO TO PUMP.FUN
           </NeonButton>
           <NeonButton to="/community" variant="outline" size="lg">
